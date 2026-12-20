@@ -69,7 +69,7 @@ export const Customer$inboundSchema = (
     email: customer.email,
     phone: customer.phone_number ?? null,
     metadata: omitInternalMetadata(customer.metadata ?? {}),
-    created_at: new Date(customer.created_at) ?? null,
+    created_at: new Date(customer.created_at),
     updated_at: null,
     custom_fields: {
       blocked_at: customer.blocked_at ?? null,
@@ -104,19 +104,21 @@ export const Subscription$inboundSchema = (
   return {
     id: subscription.subscription_id,
     customer: subscription.customer.customer_id
-      ? { email: subscription.customer.email }
-      : null,
+      ? { id: subscription.customer.customer_id }
+      : subscription.customer.email
+        ? { email: subscription.customer.email }
+        : null,
     status,
-    current_period_start:
-      new Date(subscription.previous_billing_date) ?? null,
-    current_period_end:
-      new Date(subscription.next_billing_date) ?? null,
+    current_period_start: new Date(
+      subscription.previous_billing_date,
+    ),
+    current_period_end: new Date(subscription.next_billing_date),
     metadata: omitInternalMetadata(subscription.metadata ?? {}),
     item_id: subscription.product_id,
     billing_interval:
-      subscription.payment_frequency_interval as SubscriptionBillingInterval,
+      subscription.payment_frequency_interval.toLowerCase() as SubscriptionBillingInterval,
     currency: subscription.currency,
-    amount: subscription.trial_amount ?? 0,
+    amount: subscription.recurring_pre_tax_amount,
     requires_action: false,
     payment_url: null,
     custom_fields:
@@ -155,11 +157,18 @@ export const Invoice$inboundSchema = (
     return 'open';
   })();
 
+  const rawMetadata =
+    invoice.metadata &&
+    typeof invoice.metadata === 'object' &&
+    !Array.isArray(invoice.metadata)
+      ? (invoice.metadata as Record<string, unknown>)
+      : {};
+
   return {
     id: invoice.invoice_id,
     amount_paid: invoice.total_amount,
     currency: invoice.currency,
-    metadata: omitInternalMetadata(invoice.metadata ?? {}),
+    metadata: omitInternalMetadata(rawMetadata),
     customer: invoice.customer.customer_id
       ? { id: invoice.customer.customer_id }
       : invoice.customer.email
@@ -168,7 +177,10 @@ export const Invoice$inboundSchema = (
     billing_mode: invoice.billingMode,
     status,
     subscription_id: invoice.subscription_ids?.[0] ?? null,
-    paid_at: new Date(invoice.created_at).toISOString(),
+    paid_at:
+      status === 'paid'
+        ? new Date(invoice.created_at).toISOString()
+        : null,
     line_items: null,
     custom_fields: null,
   };
@@ -178,33 +190,31 @@ export const Invoice$inboundSchema = (
  * @internal
  */
 export const Payment$inboundSchema = (
-  checkout: DodoPayments.Payment,
+  payment: DodoPayments.Payment,
 ): Payment => {
   return {
-    id: checkout.payment_id,
-    amount: checkout.total_amount,
-    currency: checkout.currency,
-    customer: checkout.customer.customer_id
-      ? { id: checkout.customer.customer_id }
-      : checkout.customer.email
-        ? { email: checkout.customer.email }
+    id: payment.payment_id,
+    amount: payment.total_amount,
+    currency: payment.currency,
+    customer: payment.customer.customer_id
+      ? { id: payment.customer.customer_id }
+      : payment.customer.email
+        ? { email: payment.customer.email }
         : null,
     status:
-      checkout.status == null
+      payment.status == null
         ? 'pending'
-        : (PAYMENT_STATUS_MAP[checkout.status] ?? 'pending'),
+        : (PAYMENT_STATUS_MAP[payment.status] ?? 'pending'),
     metadata: omitInternalMetadata(
-      checkout.metadata as PaykitMetadata,
+      (payment.metadata ?? {}) as PaykitMetadata,
     ),
-    item_id: checkout.product_cart?.[0]?.product_id ?? null,
+    item_id: payment.product_cart?.[0]?.product_id ?? null,
     requires_action:
-      checkout.status === 'requires_payment_method' ||
-      checkout.status === 'requires_confirmation' ||
-      checkout.status === 'requires_customer_action' ||
-      checkout.status === 'requires_merchant_action'
-        ? true
-        : false,
-    payment_url: checkout.payment_link ?? null,
+      payment.status === 'requires_payment_method' ||
+      payment.status === 'requires_confirmation' ||
+      payment.status === 'requires_customer_action' ||
+      payment.status === 'requires_merchant_action',
+    payment_url: payment.payment_link ?? null,
   };
 };
 
@@ -214,12 +224,22 @@ export const Payment$inboundSchema = (
 export const Refund$inboundSchema = (
   refund: DodoPayments.Refund,
 ): Refund => {
+  const statusMap: Record<
+    DodoPayments.RefundStatus,
+    NonNullable<Refund['status']>
+  > = {
+    succeeded: 'succeeded',
+    failed: 'failed',
+    pending: 'pending',
+    review: 'pending',
+  };
+
   return {
     id: refund.refund_id,
     amount: refund.amount ?? 0,
     currency: refund.currency ?? '',
     reason: refund.reason ?? null,
-    status: refund.status === 'succeeded' ? 'succeeded' : 'failed',
+    status: statusMap[refund.status] ?? 'failed',
     metadata: omitInternalMetadata(refund.metadata ?? {}),
   };
 };
