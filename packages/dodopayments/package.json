@@ -1,0 +1,51 @@
+{
+  "name": "@paykit-sdk/dodopayments",
+  "version": "1.0.0",
+  "description": "Dodo Payments provider for PayKit",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --config ../../vitest.config.ts packages/dodopayments/src",
+    "typecheck": "tsc --noEmit"
+  },
+  "paykit": {
+    "type": "provider"
+  },
+  "keywords": [
+    "dodopayments",
+    "paykit",
+    "payment",
+    "typescript"
+  ],
+  "author": "Emmanuel Odii",
+  "contributors": [
+    "Mangesh Bhardwaj <https://github.com/Mangesh636>"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "dodopayments": "^2.63.1"
+  },
+  "peerDependencies": {
+    "@paykit-sdk/core": "^1.2.3"
+  },
+  "devDependencies": {
+    "@paykit-sdk/core": "workspace:*",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usepaykit/paykit-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usepaykit/paykit-sdk/issues"
+  }
+}
