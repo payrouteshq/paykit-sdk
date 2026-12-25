@@ -128,7 +128,7 @@ export class ValidationError extends PayKitError {
    * Helper to create ValidationError from Zod error
    */
   static fromZodError(
-    zodError: any,
+    zodError: Error,
     provider?: string,
     method?: string,
   ): ValidationError {

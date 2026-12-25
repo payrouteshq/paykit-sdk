@@ -5,6 +5,7 @@ import {
   payKitAdapterMetadataSchema,
   providerSchema,
 } from './provider-schema';
+import { Payment, Refund, Subscription } from './resources';
 import { Telemetry } from './telemetry';
 import { Webhook, WebhookSetupConfig } from './webhook-provider';
 
@@ -35,7 +36,18 @@ class PayKit<P extends PayKitProvider<any, any, any>> {
     return this.provider._native;
   }
 
-  private _track(action: string, result: any, isLiveMode: boolean) {
+  private _track(
+    action: string,
+    result:
+      | {
+          amount?: number;
+          currency?: string;
+          status?: (Payment | Subscription | Refund)['status'];
+        }
+      | null
+      | undefined,
+    isLiveMode: boolean,
+  ) {
     if (!result) return;
 
     Telemetry.log(
