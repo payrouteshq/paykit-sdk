@@ -13,7 +13,7 @@ export const createWithoutProviderSDK = (
 export const withoutProviderSDK = () => {
   const envVars = validateRequiredKeys(
     ['PROVIDER_API_KEY'],
-    process.env as Record<string, string>,
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

@@ -45,7 +45,7 @@ export function createFlutterwave(
  * are set when absent.
  */
 export const flutterwave = () => {
-  const env = process.env as Record<string, string>;
+  const env = process.env;
   const isSandbox = env.FLUTTERWAVE_SANDBOX !== 'false';
   const version =
     env.FLUTTERWAVE_API_VERSION ??

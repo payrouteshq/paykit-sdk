@@ -13,7 +13,7 @@ export const remita = () => {
       'REMITA_SERVICE_TYPE_ID',
       'REMITA_SANDBOX',
     ],
-    process.env as Record<string, string>,
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

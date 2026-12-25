@@ -7,7 +7,7 @@ export const createChapa = (config: ChapaOptions) =>
 export const chapa = () => {
   const envVars = validateRequiredKeys(
     ['CHAPA_SECRET_KEY'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

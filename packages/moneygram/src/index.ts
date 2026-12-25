@@ -17,7 +17,7 @@ export const moneygram = () => {
       'MONEYGRAM_OPERATOR_ID',
       'MONEYGRAM_SANDBOX',
     ],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

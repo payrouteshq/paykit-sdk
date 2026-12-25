@@ -14,7 +14,7 @@ export const gopay = () => {
       'GOPAY_SANDBOX',
       'GOPAY_WEBHOOK_URL',
     ],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

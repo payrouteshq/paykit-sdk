@@ -7,7 +7,7 @@ export const createXendit = (config: XenditOptions) =>
 export const xendit = () => {
   const envVars = validateRequiredKeys(
     ['XENDIT_SECRET_KEY'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 
