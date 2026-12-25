@@ -8,7 +8,7 @@ export const createPolar = (config: PolarOptions) => {
 export const polar = () => {
   const envVars = validateRequiredKeys(
     ['POLAR_ACCESS_TOKEN', 'POLAR_SANDBOX'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

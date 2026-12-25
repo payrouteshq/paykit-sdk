@@ -10,7 +10,7 @@ export const createMercadoPago = (config: MercadoPagoOptions) =>
 export const mercadoPago = () => {
   const envVars = validateRequiredKeys(
     ['MERCADOPAGO_ACCESS_TOKEN'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

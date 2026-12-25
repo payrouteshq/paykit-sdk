@@ -8,7 +8,7 @@ export const createMonnify = (config: MonnifyOptions) => {
 export const monnify = () => {
   const envVars = validateRequiredKeys(
     ['MONNIFY_API_KEY', 'MONNIFY_SECRET_KEY', 'MONNIFY_SANDBOX'],
-    process.env as Record<string, string>,
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

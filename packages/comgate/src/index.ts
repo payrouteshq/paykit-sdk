@@ -8,7 +8,7 @@ export const createComgate = (opts: ComgateOptions) => {
 export const comgate = () => {
   const envVars = validateRequiredKeys(
     ['COMGATE_MERCHANT', 'COMGATE_SECRET', 'COMGATE_SANDBOX'],
-    process.env as Record<string, string>,
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

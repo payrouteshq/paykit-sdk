@@ -8,7 +8,7 @@ export const createBachs = (config: BachsOptions) => {
 export const bachs = () => {
   const envVars = validateRequiredKeys(
     ['BACHS_API_KEY'],
-    process.env as Record<string, string>,
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

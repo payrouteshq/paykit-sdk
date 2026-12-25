@@ -4,7 +4,7 @@ import { PayPalOptions, PayPalProvider } from './paypal-provider';
 export const paypal = () => {
   const envVars = validateRequiredKeys(
     ['PAYPAL_CLIENT_ID', 'PAYPAL_CLIENT_SECRET', 'PAYPAL_SANDBOX'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

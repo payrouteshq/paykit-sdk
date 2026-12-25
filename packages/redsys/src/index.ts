@@ -7,7 +7,7 @@ export const createRedsys = (config: RedsysOptions) =>
 export const redsys = () => {
   const envVars = validateRequiredKeys(
     ['REDSYS_MERCHANT_CODE', 'REDSYS_TERMINAL', 'REDSYS_SECRET_KEY'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

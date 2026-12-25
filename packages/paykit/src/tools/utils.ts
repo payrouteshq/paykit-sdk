@@ -115,7 +115,7 @@ export function buildError(message: string, cause?: unknown): Error {
 
 export const validateRequiredKeys = <K extends string>(
   requiredKeys: readonly K[],
-  source: Record<K, string>,
+  source: Record<string, string | undefined>,
   errorMessage: string | ((missingKeys: K[]) => string),
   errorInstance?: (message: string) => Error,
 ): Record<K, string> => {

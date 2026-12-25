@@ -10,7 +10,7 @@ export const createPaystack = (config: PaystackOptions) =>
 export const paystack = () => {
   const envVars = validateRequiredKeys(
     ['PAYSTACK_SECRET_KEY'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 

@@ -10,7 +10,7 @@ export const createRazorpay = (config: RazorpayOptions) =>
 export const razorpay = () => {
   const envVars = validateRequiredKeys(
     ['RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET'],
-    (process.env as Record<string, string>) ?? {},
+    process.env,
     'Missing required environment variables: {keys}',
   );
 
