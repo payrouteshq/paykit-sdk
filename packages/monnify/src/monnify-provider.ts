@@ -683,7 +683,7 @@ export class MonnifyProvider
       id: `monnify:${eventType}:${contentHash}`,
       type: `monnify.${eventType}`,
       created,
-      data: eventData as any,
+      data: eventData,
       is_raw: true,
     });
 
@@ -699,7 +699,7 @@ export class MonnifyProvider
         id: `paykit:${eventType}:${contentHash}`,
         type: standardType,
         created,
-        data: eventData as any, // todo: add mapper for event data
+        data: eventData, // todo: add mapper for event data
       });
     } else if (this.opts.debug) {
       console.info(

@@ -784,7 +784,7 @@ export class MercadoPagoProvider
       created: Math.floor(
         new Date(event.date_created).getTime() / 1000,
       ),
-      data: event as any,
+      data: event,
       is_raw: true,
     });
 
