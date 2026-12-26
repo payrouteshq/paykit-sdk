@@ -1,6 +1,6 @@
 {
   "name": "@paykit-sdk/xendit",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Xendit provider for PayKit",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
