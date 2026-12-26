@@ -18,4 +18,9 @@
 "@paykit-sdk/xendit": patch
 ---
 
-Accept process.env in validateRequiredKeys without casts.
+Type hint improvements:
+
+- `validateRequiredKeys` accepts `process.env` without casts
+- removed redundant `any` casts on webhook event data
+- `ValidationError.fromZodError` takes an `Error` instead of `any`
+- webhook handler types return `Promise<unknown>` instead of `Promise<any>`
