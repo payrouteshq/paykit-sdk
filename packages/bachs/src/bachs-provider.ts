@@ -814,7 +814,7 @@ export class BachsProvider
       id: `bachs:${event.type}:${contentHash}`,
       type: `bachs.${event.type}`,
       created: Math.floor(Date.now() / 1000),
-      data: event.data as any,
+      data: event.data,
       is_raw: true,
     });
 

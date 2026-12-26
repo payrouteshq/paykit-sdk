@@ -708,7 +708,7 @@ export class RazorpayProvider
       id: `razorpay:${event.event}:${contentHash}`,
       type: `razorpay.${event.event}`,
       created: event.created_at,
-      data: event as any,
+      data: event,
       is_raw: true,
     });
 

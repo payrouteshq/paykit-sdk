@@ -1240,7 +1240,7 @@ export class FlutterwaveV3Provider
         id: `flutterwave:${event.type}:${contentHash}`,
         type: `flutterwave.${event.type}`,
         created: Math.floor(Date.now() / 1000),
-        data: event.data as any,
+        data: event.data,
         is_raw: true,
       },
     ];
