@@ -80,6 +80,8 @@ export type PaykitMedusaJSAdapterOptions = z.infer<
   typeof optionsSchema
 >;
 
+const toRecord = (value: unknown) => value as Record<string, unknown>;
+
 export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJSAdapterOptions> {
   /**
    * The unique identifier for this payment provider
@@ -288,7 +290,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       'Capture',
     );
     return {
-      data: data as unknown as Record<string, unknown>,
+      data: toRecord(data),
     };
   };
 
@@ -325,7 +327,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
 
     return {
       status: resolvedStatus,
-      data: payment as unknown as Record<string, unknown>,
+      data: toRecord(payment),
     };
   };
 
@@ -349,7 +351,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       'Cancel',
     );
 
-    return { data: data as unknown as Record<string, unknown> };
+    return { data: toRecord(data) };
   };
 
   deletePayment = async (
@@ -374,7 +376,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       { allowUnsupported: true },
     );
 
-    return { data: data as unknown as Record<string, unknown> };
+    return { data: toRecord(data) };
   };
 
   getPaymentStatus = async (
@@ -401,7 +403,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
 
     return {
       status: PaymentStatus$inboundSchema(payment.status),
-      data: payment as unknown as Record<string, unknown>,
+      data: toRecord(payment),
     };
   };
 
@@ -427,10 +429,9 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
         amount:
           Number(input.amount) * this.options.amountToCentsMultiplier,
         reason,
-        metadata:
-          (input.data?.metadata as unknown as PaykitMetadata) ?? null,
+        metadata: (input.data?.metadata as PaykitMetadata) ?? null,
         provider_metadata:
-          (input.data?.provider_metadata as unknown as Record<
+          (input.data?.provider_metadata as Record<
             string,
             unknown
           >) ?? undefined,
@@ -438,7 +439,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       'Refund',
     );
 
-    return { data: refund as unknown as Record<string, unknown> };
+    return { data: toRecord(refund) };
   };
 
   retrievePayment = async (
@@ -461,7 +462,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       'Retrieve',
     );
 
-    return { data: payment as unknown as Record<string, unknown> };
+    return { data: toRecord(payment) };
   };
 
   updatePayment = async (
@@ -477,7 +478,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       currency_code: currencyCode,
     } = validateRequiredKeys(
       ['amount', 'currency_code', 'id'],
-      (input.data as unknown as Record<string, string>) ?? {},
+      (input.data as Record<string, string>) ?? {},
       'Missing required fields: {keys}',
       message =>
         new MedusaError(MedusaError.Types.INVALID_DATA, message),
@@ -487,13 +488,15 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       this.paykit.payments.update(paymentId, {
         amount: Number(amount) * this.options.amountToCentsMultiplier,
         currency: currencyCode.toUpperCase(),
-        provider_metadata: input.data
-          ?.provider_metadata as unknown as Record<string, unknown>,
+        provider_metadata: input.data?.provider_metadata as Record<
+          string,
+          unknown
+        >,
       }),
       'Update',
     );
 
-    return { data: data as unknown as Record<string, unknown> };
+    return { data: toRecord(data) };
   };
 
   getWebhookActionAndData = async (
@@ -619,7 +622,7 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
 
     return {
       id: res.id,
-      data: res as unknown as Record<string, unknown>,
+      data: toRecord(res),
     };
   };
 
@@ -659,26 +662,22 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
           : {}),
         ...(data?.metadata != null
           ? {
-              metadata: data.metadata as unknown as Record<
-                string,
-                string
-              >,
+              metadata: data.metadata as Record<string, string>,
             }
           : {}),
         ...(data?.provider_metadata != null
           ? {
-              provider_metadata:
-                data.provider_metadata as unknown as Record<
-                  string,
-                  unknown
-                >,
+              provider_metadata: data.provider_metadata as Record<
+                string,
+                unknown
+              >,
             }
           : {}),
       }),
       'Update Account Holder',
     );
 
-    return { data: res as unknown as Record<string, unknown> };
+    return { data: toRecord(res) };
   };
 
   deleteAccountHolder = async ({
@@ -703,6 +702,6 @@ export class PaykitMedusaJSAdapter extends AbstractPaymentProvider<PaykitMedusaJ
       'Delete Account Holder',
     );
 
-    return { data: res as unknown as Record<string, unknown> };
+    return { data: toRecord(res) };
   };
 }
