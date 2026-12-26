@@ -1,5 +1,15 @@
 # @paykit-sdk/chapa
 
+## 1.0.5
+
+### Patch Changes
+
+- 451ae6a: Type hint improvements:
+  - `validateRequiredKeys` accepts `process.env` without casts
+  - removed redundant `any` casts on webhook event data
+  - `ValidationError.fromZodError` takes an `Error` instead of `any`
+  - webhook handler types return `Promise<unknown>` instead of `Promise<any>`
+
 ## 1.0.4
 
 ### Patch Changes
